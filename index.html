@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <h1 class="text-center font-bold text-3xl p-8" style="color: purple;" >Random Quotes</h1>
+    <section class="shadow border-radius p-10 w-3/4  ms-50 border-soli text-center" style="border-color: purple;">
+    <div class="text-center">
+      <p id="result">Loading....</p>
+    </div>
+    <div class="text-center p-8">
+    <button style="color:white; background-color: purple; border-radius:5px; padding: 10px;"  onclick="getQuotes()">getQuotes</button>
+    </div>
+    </section>
+    <script>
+        async function getQuotes() {
+            const response = await fetch("https://dummyjson.com/quotes")
+            console.log(response);
+            const quotesArray = await response.json()
+            console.log(quotesArray.quotes);
+            //index value = random
+            const random=Math.floor(Math.random()*quotesArray.quotes.length)
+            console.log(random);
+            // console.log(`${quotesArray.quotes[random].quote}`);
+            qoute =`${quotesArray.quotes[random].quote}`
+            result.innerHTML=qoute            
+        }
+        getQuotes()
+    </script>  
+</body>
+</html>
